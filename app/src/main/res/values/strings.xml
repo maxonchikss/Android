@@ -1,13 +1,9 @@
 <resources>
-    <string name="app_name">Практика 2.1</string>
-    <string name="hint_full_name">ФИО</string>
-    <string name="hint_group">Номер группы</string>
-    <string name="hint_age">Возраст</string>
-    <string name="hint_grade">Оценка за практику</string>
-    <string name="btn_next">Далее</string>
-    <string name="btn_submit">Отправить</string>
-    <string name="btn_back">Назад</string>
-    <string name="btn_finish">Завершить</string>
-    <string name="title_frame">FrameLayout: Результат</string>
-    <string name="result_placeholder">Ваши данные появятся здесь</string>
+    <string name="app_name">Практика</string>
+    <string name="hint_name">Введите имя</string>
+    <string name="hint_age">Введите возраст</string>
+    <string name="button_send">Отправить</string>
+    <string name="button_back">Назад</string>
+    <string name="button_open_frame">Открыть Frame</string>
+    <string name="frame_text">Frame Layout</string>
 </resources>

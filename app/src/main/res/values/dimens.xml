@@ -1,5 +1,4 @@
 <resources>
-    <dimen name="padding_default">16dp</dimen>
-    <dimen name="margin_default">16dp</dimen>
-    <dimen name="text_size_title">18sp</dimen>
+    <dimen name="padding_main">16dp</dimen>
+    <dimen name="text_size_large">20sp</dimen>
 </resources>

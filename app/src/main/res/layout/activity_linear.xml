@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--    Располагает элементы по одной линии:-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:fitsSystemWindows="true"
-    android:padding="16dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="LinearLayout (вертикальный)"
-        android:textSize="18sp"
-        android:textStyle="bold"/>
+    android:padding="@dimen/padding_main"
+    android:background="@color/backgroundColor">
 
     <EditText
-        android:id="@+id/editName"
+        android:id="@+id/etName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Введите имя"
-        android:layout_marginTop="16dp"/>
+        android:hint="@string/hint_name" />
+
+    <EditText
+        android:id="@+id/etAge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_age"
+        android:inputType="number" />
 
     <Button
-        android:id="@+id/btnNext"
+        android:id="@+id/btnSend"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Далее"
-        android:layout_marginTop="16dp"/>
+        android:text="@string/button_send" />
+
 </LinearLayout>

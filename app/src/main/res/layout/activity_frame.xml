@@ -1,46 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--Простой контейнер.
+Элементы накладываются друг на друга.-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:fitsSystemWindows="true"
     android:layout_height="match_parent">
+    android:src="@mipmap/ic_launcher"
 
-    <View
+    <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background_light"/>
+        android:src="@drawable/ic_background"
+        android:scaleType="centerCrop" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:text="@string/frame_text"
+        android:textSize="24sp"
         android:layout_gravity="center"
-        android:padding="24dp">
+        android:textColor="@color/white" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/title_frame"
-            android:textSize="@dimen/text_size_title"
-            android:textStyle="bold"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="24dp"/>
-
-
-        <TextView
-            android:id="@+id/tvResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/result_placeholder"
-            android:textSize="18sp"
-            android:textAlignment="center"
-            android:background="@drawable/bg_result"
-            android:padding="24dp"
-            android:layout_marginBottom="24dp"/>
-
-        <Button
-            android:id="@+id/btnFinish"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_finish"/>
-    </LinearLayout>
 </FrameLayout>

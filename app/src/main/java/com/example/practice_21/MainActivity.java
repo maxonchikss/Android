@@ -1,33 +1,34 @@
 package com.example.practice_21;
 
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    private EditText editFullName;
-    private Button btnNext;
+
+    EditText etName, etAge;
+    Button btnSend;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_linear);
 
-        editFullName = findViewById(R.id.editName);
-        btnNext = findViewById(R.id.btnNext);
+        etName = findViewById(R.id.etName);
+        etAge = findViewById(R.id.etAge);
+        btnSend = findViewById(R.id.btnSend);
 
-        btnNext.setOnClickListener(v -> {
-            String fullName = editFullName.getText().toString().trim();
-            if (fullName.isEmpty()) {
-                Toast.makeText(this, "Введите ФИО:", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        btnSend.setOnClickListener(v -> {
+            String name = etName.getText().toString();
+            int age = Integer.parseInt(etAge.getText().toString());
+
+            User user = new User(name, age);
 
             Intent intent = new Intent(MainActivity.this, SecondActivity.class);
-            intent.putExtra("FULL_NAME", fullName);
+            intent.putExtra("user", user);
             startActivity(intent);
         });
     }

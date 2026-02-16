@@ -1,33 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--Позволяет располагать элементы относительно друг друга или родителя.-->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:padding="16dp">
+    android:padding="@dimen/padding_main"
+    android:background="@color/backgroundColor">
 
     <TextView
-        android:id="@+id/title"
+        android:id="@+id/tvName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="RelativeLayout"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_centerHorizontal="true"/>
+        android:textSize="@dimen/text_size_large"
+        android:textColor="@color/primaryColor" />
 
-    <EditText
-        android:id="@+id/editGroup"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/tvAge"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:hint="Номер группы"
-        android:layout_below="@id/title"
-        android:layout_marginTop="40dp"/>
+        android:layout_below="@id/tvName"
+        android:layout_marginTop="16dp" />
 
     <Button
-        android:id="@+id/btnSubmit"
-        android:layout_width="wrap_content"
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Отправить"
-        android:layout_below="@id/editGroup"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="24dp"/>
+        android:layout_below="@id/tvAge"
+        android:layout_marginTop="24dp"
+        android:text="@string/button_back" />
+
 </RelativeLayout>
