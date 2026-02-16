@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Practice 2.1</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_group">Group Number</string>
+    <string name="hint_age">Age</string>
+    <string name="hint_grade">Grade for practice</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_submit">Submit</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_finish">Finish</string>
+</resources>
