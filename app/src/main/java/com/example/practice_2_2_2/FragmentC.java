@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
 
+
 public class FragmentC extends Fragment {
     public FragmentC() { super(R.layout.fragment_c); }
 }
