@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <EditText
+            android:id="@+id/fileName"
+            android:hint="Имя файла"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/content"
+            android:hint="Содержимое"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnCreate" android:text="Создать" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnAppend" android:text="Дописать" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnRead" android:text="Прочитать" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnDelete" android:text="Удалить" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnOpenSecond" android:text="Открыть во втором экране" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:paddingTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>
