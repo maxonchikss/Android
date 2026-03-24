@@ -19,31 +19,32 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:src="@drawable/ic_launcher_foreground"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="16dp"
+            />
 
         <Button
             android:id="@+id/btnAnimate"
+            android:text="Анимация"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Запустить анимацию"/>
+            android:layout_height="wrap_content"/>
 
         <Button
             android:id="@+id/btnNotify"
+            android:text="Уведомление"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Отправить уведомление"/>
+            android:layout_height="wrap_content"/>
 
         <Button
             android:id="@+id/btnDelayedNotify"
+            android:text="Отложенное уведомление"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Отложенное уведомление"/>
+            android:layout_height="wrap_content"/>
 
         <Button
             android:id="@+id/btnPlayMusic"
+            android:text="Музыка"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Проиграть музыку"/>
+            android:layout_height="wrap_content"/>
 
     </LinearLayout>
 </ScrollView>

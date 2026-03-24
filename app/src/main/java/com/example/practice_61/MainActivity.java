@@ -1,39 +1,46 @@
 package com.example.practice_61;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-import android.app.AlarmManager;
-import android.app.PendingIntent;
-import android.content.Intent;
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.animation.*;
-import android.widget.Button;
-import android.widget.ImageView;
+import android.view.animation.Animation;
+import android.view.animation.TranslateAnimation;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.ImageView;
 
 public class MainActivity extends AppCompatActivity {
 
     WebView webView;
     MediaPlayer mediaPlayer;
     ImageView imageView;
-    Button btnAnimate, btnNotify, btnDelayedNotify, btnPlayMusic;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        createChannel();
+        requestPermission();
+
         webView = findViewById(R.id.webView);
         imageView = findViewById(R.id.imageView);
-        btnAnimate = findViewById(R.id.btnAnimate);
-        btnNotify = findViewById(R.id.btnNotify);
-        btnDelayedNotify = findViewById(R.id.btnDelayedNotify);
-        btnPlayMusic = findViewById(R.id.btnPlayMusic);
+
+        Button btnAnimate = findViewById(R.id.btnAnimate);
+        Button btnNotify = findViewById(R.id.btnNotify);
+        Button btnDelayed = findViewById(R.id.btnDelayedNotify);
+        Button btnMusic = findViewById(R.id.btnPlayMusic);
 
         webView.setWebViewClient(new WebViewClient());
         webView.getSettings().setJavaScriptEnabled(true);
@@ -47,38 +54,72 @@ public class MainActivity extends AppCompatActivity {
             imageView.startAnimation(anim);
         });
 
-        btnNotify.setOnClickListener(v -> {
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "default")
-                    .setSmallIcon(R.drawable.ic_launcher_foreground)
-                    .setContentTitle("Фитнес уведомление")
-                    .setContentText("Не забудьте сделать разминку!")
-                    .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        btnNotify.setOnClickListener(v -> sendNotification("Фитнес", "Сделай разминку!", 1));
 
-            NotificationManagerCompat manager = NotificationManagerCompat.from(this);
-            manager.notify(1, builder.build());
+        btnDelayed.setOnClickListener(v -> {
+            new Handler().postDelayed(() ->
+                    sendNotification("Фитнес", "Время тренировки!", 2), 5000);
         });
 
-        btnDelayedNotify.setOnClickListener(v -> {
-            Intent intent = new Intent(this, NotificationReceiver.class);
-            PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
-            alarmManager.setExact(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 5000, pendingIntent);
-        });
+        btnMusic.setOnClickListener(v -> playMusic());
+    }
 
-        btnPlayMusic.setOnClickListener(v -> {
-            if (mediaPlayer == null) {
-                mediaPlayer = MediaPlayer.create(this, android.net.Uri.parse("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"));
+    private void playMusic() {
+        try {
+            if (mediaPlayer != null) {
+                mediaPlayer.release();
             }
-            mediaPlayer.start();
-        });
+
+            mediaPlayer = new MediaPlayer();
+            mediaPlayer.setAudioAttributes(
+                    new AudioAttributes.Builder()
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .build()
+            );
+
+            mediaPlayer.setDataSource("https://file-examples.com/storage/fe1b7b9b3f4042afe7c6c9e/2017/11/file_example_MP3_700KB.mp3");
+
+            mediaPlayer.setOnPreparedListener(MediaPlayer::start);
+            mediaPlayer.prepareAsync();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void sendNotification(String title, String text, int id) {
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "channel1")
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+
+        NotificationManagerCompat.from(this).notify(id, builder.build());
+    }
+
+    private void createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    "channel1",
+                    "Fitness",
+                    NotificationManager.IMPORTANCE_DEFAULT
+            );
+            getSystemService(NotificationManager.class).createNotificationChannel(channel);
+        }
+    }
+
+    private void requestPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
     }
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
         if (mediaPlayer != null) {
             mediaPlayer.release();
-            mediaPlayer = null;
         }
+        super.onDestroy();
     }
 }
