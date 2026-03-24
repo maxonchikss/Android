@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <WebView
+            android:id="@+id/webView"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"/>
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:src="@drawable/ic_launcher_foreground"
+            android:layout_marginTop="16dp"/>
+
+        <Button
+            android:id="@+id/btnAnimate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Запустить анимацию"/>
+
+        <Button
+            android:id="@+id/btnNotify"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Отправить уведомление"/>
+
+        <Button
+            android:id="@+id/btnDelayedNotify"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Отложенное уведомление"/>
+
+        <Button
+            android:id="@+id/btnPlayMusic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Проиграть музыку"/>
+
+    </LinearLayout>
+</ScrollView>
