@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <EditText android:id="@+id/username" android:hint="Имя пользователя" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnSaveUser" android:text="Сохранить имя" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnGetUser" android:text="Получить имя" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnDeleteUser" android:text="Удалить имя" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <EditText android:id="@+id/id" android:hint="ID" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/name" android:hint="Название книги" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/author" android:hint="Автор" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/year" android:hint="Год" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/genre" android:hint="Жанр" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnInsert" android:text="Добавить" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnRead" android:text="Показать" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnUpdate" android:text="Обновить" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnDelete" android:text="Удалить" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>
